@@ -1,27 +1,15 @@
-# Taiwan Quest Field Device v1
+# Taiwan Quest Field Device v2.2
 
-Portable wireless equipment for the Formosa investigation.
+Upload all files from this folder to the GitHub Pages repository root.
+Use Settings, Pages, Deploy from a branch, main, /(root).
 
-## Publish on GitHub Pages
+After an update, close older Field Device tabs and open the Pages URL while connected. The complete app, fonts and both embedded recordings are cached for later offline use.
 
-1. Upload the contents of this folder to the repository root, including the assets folder.
-2. Open Settings, then Pages.
-3. Set Source to Deploy from a branch.
-4. Select main and /(root), then Save.
-5. Wait for the Pages deployment to finish and open the URL shown in Pages settings.
+The revision uses new script and stylesheet filenames so existing offline copies cannot substitute older logic for the new page.
 
-The repository root contains index.html, manifest.webmanifest, sw.js and the supporting files.
+Core instruments operate locally. Open Map opens Google Maps.
 
-## Mobile and offline use
+Marsh Stencil by Guilherme Schneider is embedded unmodified under the 1001Fonts FFC license. See assets/Marsh-LICENSE.txt.
+1942 report by Johan Holmdahl is included with its original disclaimer in assets/1942-report-LICENSE.txt.
 
-Open the published URL while connected. Wait for the home panel to show that core functions are available offline. Use the browser menu to add Field Device to the home screen. Google Maps uses a network connection.
-
-## Instruments
-
-Numbers Radio, Cipher Wheel, Seal Register, Archive Access, Field Locator and Final Transmission.
-
-The two broadcast recordings are embedded in index.html. All styles, fonts and other assets are served locally.
-
-## Fonts
-
-Barlow Condensed is supplied under the SIL Open Font License in assets/OFL.txt.
+Font reference: https://www.1001fonts.com/world-war-2-fonts.html

@@ -1,7 +1,7 @@
 {
   "name": "Taiwan Quest Field Device",
   "short_name": "Field Device",
-  "description": "Portable wireless and decoding instruments for the Formosa investigation.",
+  "description": "Wireless receiver, cipher wheel and field instruments.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",

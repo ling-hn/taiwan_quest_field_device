@@ -1,27 +1,29 @@
 "use strict";
 
-const prefix = "taiwan-quest-field-v1-" + self.registration.scope + "-";
-const cacheName = prefix + "a281c347526ee9be";
+const scope = self.registration.scope;
+const prefix = "taiwan-quest-field-v2-" + scope + "-";
+const previousPrefix = "taiwan-quest-field-v1-" + scope + "-";
+const cacheName = prefix + "dc5f9a2dc805920e";
 const files = [
-  "index.html", "device.js", "locator.js", "instruments.js", "instrument.css", "offline.js",
-  "manifest.webmanifest", "assets/barlow-condensed.ttf", "assets/pine.png", "assets/sun.png",
-  "assets/icon-180.png", "assets/icon-192.png",
-  "assets/icon-512.png", "assets/maskable-512.png"
+  "index.html", "device-v2-1.js", "locator.js", "instruments.js", "levels.js", "instrument-v2-2.css", "offline.js",
+  "manifest.webmanifest", "assets/Marsh Stencil Regular.otf", "assets/1942.ttf",
+  "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/maskable-512.png"
 ];
-const paths = new Set(files.map(path => new URL(path, self.registration.scope).href));
-const entry = new URL("index.html", self.registration.scope).href;
+const paths = new Set(files.map(path => new URL(path, scope).href));
+const entry = new URL("index.html", scope).href;
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    // Cache one complete revision. A failed install leaves the old worker active.
     await cache.addAll([...paths].map(url => new Request(url, { cache: "reload" })));
+    await self.skipWaiting();
   })());
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    const previous = (await caches.keys()).filter(key => key.startsWith(prefix) && key !== cacheName);
+    const previous = (await caches.keys()).filter(key => key !== cacheName
+      && (key.startsWith(prefix) || key.startsWith(previousPrefix)));
     await Promise.all(previous.map(key => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -33,10 +35,25 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   url.hash = "";
   url.search = "";
-  const key = url.href === self.registration.scope ? entry : url.href;
+  const key = url.href === scope ? entry : url.href;
   if (!paths.has(key)) return;
   event.respondWith((async () => {
-    const cached = await (await caches.open(cacheName)).match(key);
-    return cached || fetch(request);
+    const cache = await caches.open(cacheName);
+    // Refresh the complete document when connected and reuse its cached copy offline.
+    if (key === entry) {
+      try {
+        const response = await fetch(request);
+        if (response.ok && response.headers.get("Content-Type")?.includes("text/html")) {
+          await cache.put(entry, response.clone());
+          return response;
+        }
+        return await cache.match(entry) || response;
+      } catch (error) {
+        const saved = await cache.match(entry);
+        if (saved) return saved;
+        throw error;
+      }
+    }
+    return await cache.match(key) || fetch(request);
   })());
 });
