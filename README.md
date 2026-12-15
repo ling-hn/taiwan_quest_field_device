@@ -1,4 +1,4 @@
-# Taiwan Quest Field Device v2.2
+# Taiwan Quest Field Device v2.3
 
 Upload all files from this folder to the GitHub Pages repository root.
 Use Settings, Pages, Deploy from a branch, main, /(root).
@@ -13,3 +13,5 @@ Marsh Stencil by Guilherme Schneider is embedded unmodified under the 1001Fonts 
 1942 report by Johan Holmdahl is included with its original disclaimer in assets/1942-report-LICENSE.txt.
 
 Font reference: https://www.1001fonts.com/world-war-2-fonts.html
+
+Mobile font compatibility: WOFF2 and WOFF containers are embedded directly in the stylesheet. The headings, tool buttons, key fragments, dial numerals and receiver markings use the original Marsh Stencil vector outlines. They remain visible when browser font downloads are blocked. Screen-reader text is retained.

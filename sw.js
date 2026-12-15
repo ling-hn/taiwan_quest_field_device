@@ -3,10 +3,10 @@
 const scope = self.registration.scope;
 const prefix = "taiwan-quest-field-v2-" + scope + "-";
 const previousPrefix = "taiwan-quest-field-v1-" + scope + "-";
-const cacheName = prefix + "dc5f9a2dc805920e";
+const cacheName = prefix + "cb5336545436e842";
 const files = [
-  "index.html", "device-v2-1.js", "locator.js", "instruments.js", "levels.js", "instrument-v2-2.css", "offline.js",
-  "manifest.webmanifest", "assets/Marsh Stencil Regular.otf", "assets/1942.ttf",
+  "index.html", "markings-v2-3.js", "device-v2-3.js", "locator.js", "instruments-v2-3.js", "levels.js", "instrument-v2-3.css", "offline.js",
+  "manifest.webmanifest",
   "assets/icon-180.png", "assets/icon-192.png", "assets/icon-512.png", "assets/maskable-512.png"
 ];
 const paths = new Set(files.map(path => new URL(path, scope).href));
